@@ -1,0 +1,77 @@
+PostgreSQL 16.2. Повторный запуск Laba_1_3NF.sql и проверка Check_1.sql
+
+BEGIN
+DROP SCHEMA
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+COMMIT
+BEGIN
+SET
+ tables_count 
+--------------
+           13
+(1 row)
+
+ constraint_type | total 
+-----------------+-------
+ FOREIGN KEY     |    17
+ PRIMARY KEY     |    13
+(2 rows)
+
+ user_triggers 
+---------------
+             2
+(1 row)
+
+INSERT 0 2
+INSERT 0 1
+INSERT 0 2
+INSERT 0 1
+INSERT 0 3
+INSERT 0 2
+INSERT 0 1
+SET CONSTRAINTS
+UPDATE 1
+ order_id | full_name | street_address | quantity | unit_price | price  |  total  
+----------+-----------+----------------+----------+------------+--------+---------
+      101 | Анна      | Лесная, 1      |        2 |     850.00 | 900.00 | 1700.00
+(1 row)
+
+ order_id | status | positions 
+----------+--------+-----------
+      101 | placed |         1
+      102 | draft  |         0
+(2 rows)
+
+CREATE TABLE
+DO
+            test             | expected | actual 
+-----------------------------+----------+--------
+ Категория ссылается на себя | 23514    | 23514
+ Нулевая цена                | 23514    | 23514
+ Отрицательный остаток       | 23514    | 23514
+ Оценка 6                    | 23514    | 23514
+ Повтор позиции              | 23505    | 23505
+ Пустой заказ                | 23514    | 23514
+ Удаление последней позиции  | 23514    | 23514
+ Удаление товара из заказа   | 23503    | 23503
+ Чужой адрес                 | 23503    | 23503
+(9 rows)
+
+ROLLBACK
