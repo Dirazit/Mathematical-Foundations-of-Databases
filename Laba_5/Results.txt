@@ -1,0 +1,89 @@
+SET
+BEGIN
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TABLE
+CREATE FUNCTION
+CREATE TRIGGER
+ALTER TABLE
+LOCK TABLE
+UPDATE 6000
+CREATE FUNCTION
+CREATE TRIGGER
+COMMIT
+ seller_revenue
+----------------
+     3277200.00
+(1 row)
+
+ product_id | quantity
+------------+----------
+          1 |      101
+          2 |      102
+(2 rows)
+
+BEGIN
+ place_order
+-------------
+       20001
+(1 row)
+
+COMMIT
+ product_id | quantity
+------------+----------
+          1 |       99
+          2 |      101
+(2 rows)
+
+ orders_before_error
+---------------------
+               20001
+(1 row)
+
+BEGIN
+UPDATE 1
+psql:<stdin>:116: NOTICE:  Недостаточно товара 2
+DO
+ product_id | quantity
+------------+----------
+          1 |       99
+          2 |      101
+(2 rows)
+
+ orders_after_error
+--------------------
+              20001
+(1 row)
+
+ product_id | old_price | new_price
+------------+-----------+-----------
+          1 |    870.00 |    880.00
+(1 row)
+
+ROLLBACK
+ price  | events
+--------+--------
+ 870.00 |      0
+(1 row)
+
+BEGIN
+INSERT 0 1
+ product_id | review_count
+------------+--------------
+       6001 |            1
+(1 row)
+
+UPDATE 1
+ product_id | review_count
+------------+--------------
+       6001 |            0
+       6002 |            1
+(2 rows)
+
+DELETE 1
+ product_id | review_count
+------------+--------------
+       6002 |            0
+(1 row)
+
+ROLLBACK

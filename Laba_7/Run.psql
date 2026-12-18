@@ -1,0 +1,5 @@
+\set ON_ERROR_STOP on
+\ir Laba_7.sql
+\ir Data.sql
+\ir Queries_7.sql
+\ir Check.sql
